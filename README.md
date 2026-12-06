@@ -10,4 +10,4 @@ Site public de BerboLabs, publié avec GitHub Pages : https://berbolabs.github.i
 
 **Les adresses de ces pages ne doivent jamais changer** : elles sont déclarées dans la Play Console, App Store Connect et dans les apps. Ne pas renommer ni déplacer les fichiers.
 
-Les dossiers `kilomates-legal/` et `guardian-sos/` viennent des anciens dépôts `berbolabs/kilomates-legal` et `berbolabs/guardian-sos` (archivés, historique consultable).
+Les dossiers `kilomates-legal/` et `guardian-sos/` viennent des anciens dépôts `berbolabs/kilomates-legal` et `berbolabs/guardian-sos` (supprimés le 2026-12-06). **Ne jamais recréer de dépôt nommé `kilomates-legal` ou `guardian-sos`** dans l'organisation : s'il avait GitHub Pages actif, il prendrait la place de ces dossiers.
