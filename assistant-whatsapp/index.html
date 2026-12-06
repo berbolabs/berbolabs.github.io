@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistant WhatsApp · BerboLabs</title>
+<meta name="description" content="L'assistant WhatsApp qui ne dort jamais : il répond à vos clients en quelques secondes, 24 h/24 et 7 j/7, dans leur langue, et vous transmet des clients déjà qualifiés. Essai gratuit de 7 jours.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#6A2CF5">
+<link rel="canonical" href="https://berbolabs.github.io/assistant-whatsapp/">
+<link rel="icon" href="../assets/icons/assistant-whatsapp-favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../assets/icons/assistant-whatsapp-icone-512.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BerboLabs">
+<meta property="og:url" content="https://berbolabs.github.io/assistant-whatsapp/">
+<meta property="og:title" content="L'assistant WhatsApp qui ne dort jamais · BerboLabs">
+<meta property="og:description" content="Il répond à vos clients en quelques secondes, 24 h/24 et 7 j/7, dans leur langue, et vous transmet des clients déjà qualifiés. Essai gratuit de 7 jours.">
+<meta property="og:image" content="https://berbolabs.github.io/assets/icons/assistant-whatsapp-icone-1024.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Icône de l'assistant WhatsApp BerboLabs : une bulle de discussion avec « 24/7 »">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="../assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/SpaceGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Inter"; src: url("../assets/fonts/Inter-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url("../assets/fonts/Inter-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Space Grotesk"; src: url("../assets/fonts/SpaceGrotesk-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+  :root {
+    --bg: #F6F7F4; --card: #FFFFFF; --line: #E3E5E0; --text: #111318; --muted: #5A6070;
+    --ink: #111318; --lemon: #C8F135;
+    /* Accent de cette page : dégradé de l'icône ; fin #C2257A sur les surfaces qui portent du texte (contraste ≥ 4,5:1 avec le blanc) */
+    --grad: linear-gradient(135deg, #6A2CF5 0%, #C2257A 100%);
+    --pink: #F2459A; --accent: #6A2CF5; --tint: #F1ECFF; --title-a: #6A2CF5; --title-b: #C2257A;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111318; --card: #1B1E25; --line: #2A2E38; --text: #FFFFFF; --muted: #B4B9C4;
+      --accent: #C4B0FF; --tint: #221B33; --title-a: #C4B0FF; --title-b: #FF9ACB;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; background: var(--bg); color: var(--text); }
+  h1, h2, h3, .brand { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; font-weight: 700; }
+  a { color: inherit; }
+  a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .lang[hidden] { display: none; }
+  .ico { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+  /* En-tête */
+  .hero { color: #FFFFFF; background: radial-gradient(circle at 92% 12%, rgba(242, 69, 154, 0.45) 0%, rgba(242, 69, 154, 0) 38%), var(--grad); }
+  .topbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; padding-top: 20px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; padding: 5px 0; }
+  .logo-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--lemon); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .logo-name { font-size: 20px; }
+  .links { display: flex; align-items: center; gap: 4px 20px; font-size: 15px; font-weight: 600; }
+  .links a { text-decoration: none; padding: 10px 0; }
+  .links a:hover, .links a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+  .switch { display: flex; gap: 4px; background: rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 4px; font-weight: 600; }
+  .switch a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border-radius: 999px; font-size: 14px; text-decoration: none; min-width: 44px; }
+  .switch a[aria-current="true"] { background: #FFFFFF; color: #4B1FB0; }
+  .hero-body { display: flex; flex-wrap: wrap; align-items: center; gap: 32px 48px; padding-top: 56px; padding-bottom: 72px; }
+  .hero-text { flex: 1 1 520px; min-width: 0; }
+  .eyebrow { margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .hero h1 { margin: 0; font-size: clamp(34px, 5.6vw, 60px); line-height: 1.05; }
+  .lead { margin: 20px 0 28px; font-size: 18px; max-width: 600px; }
+  .hero-icon { flex: 0 0 auto; width: 160px; height: 160px; border-radius: 36px; box-shadow: 0 20px 40px rgba(17, 19, 24, 0.35); transform: rotate(-5deg); }
+
+  /* Boutons */
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 24px; border-radius: 999px; font-weight: 600; text-decoration: none; text-align: center; border: 1.5px solid transparent; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn-main { background: var(--grad); color: #FFFFFF; }
+  .btn-line { border-color: var(--text); }
+  .on-grad .btn-main { background: #FFFFFF; color: #4B1FB0; }
+  .on-grad .btn-line { border-color: rgba(255, 255, 255, 0.85); color: #FFFFFF; }
+
+  /* Sections */
+  main { padding-bottom: 72px; }
+  section.block { padding-top: 64px; }
+  .block h2 { margin: 0 0 20px; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.2; color: var(--title-a); background: linear-gradient(90deg, var(--title-a), var(--title-b)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; width: fit-content; max-width: 100%; }
+  .block > p { margin: 0; max-width: 760px; font-size: 17px; }
+  .grid { display: grid; gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+  .card p { margin: 0; }
+  .badge-ico { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: var(--grad); color: #FFFFFF; margin-bottom: 16px; }
+  .steps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); counter-reset: step; }
+  .step-num { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 14px; color: var(--accent); margin: 0 0 4px !important; }
+  .features { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .feature { display: flex; gap: 14px; align-items: flex-start; }
+  .feature .ico { color: var(--accent); margin-top: 2px; }
+  .sectors { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .sector { display: flex; align-items: center; gap: 12px; padding: 16px 18px; font-weight: 600; }
+  .sector .ico { color: var(--accent); width: 28px; height: 28px; }
+  .sector.more { background: var(--tint); border-color: transparent; }
+
+  /* Vidéos */
+  .tabs { display: none; }
+  .vids { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .vid { margin: 0; }
+  .vid figcaption { font-weight: 600; margin-bottom: 10px; }
+  .vid iframe { display: block; width: 100%; max-width: 360px; aspect-ratio: 9 / 16; border: 0; border-radius: 20px; background: #111318; }
+  @media (max-width: 719px) {
+    .tabs { display: flex; gap: 6px; margin-bottom: 16px; background: var(--tint); border-radius: 999px; padding: 4px; }
+    .tabs button { flex: 1 1 0; min-height: 44px; border: 0; border-radius: 999px; background: transparent; color: var(--text); font: 600 15px "Inter", system-ui, sans-serif; cursor: pointer; }
+    .tabs button[aria-selected="true"] { background: var(--grad); color: #FFFFFF; }
+    .vids { grid-template-columns: minmax(0, 1fr); }
+    .vids.js .vid:not(.on) { display: none; }
+    .vids.js figcaption { text-align: center; }
+    .vid iframe { margin: 0 auto; }
+  }
+
+  .offer { background: var(--tint); border: 0; font-size: 17px; max-width: 760px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+  details + details { margin-top: 10px; }
+  summary { min-height: 56px; padding: 14px 52px 14px 20px; font-weight: 600; cursor: pointer; list-style: none; position: relative; display: flex; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font: 700 24px "Space Grotesk", sans-serif; color: var(--accent); }
+  details[open] summary::after { content: "−"; }
+  details p { margin: 0; padding: 0 20px 18px; color: var(--muted); }
+  .faq { max-width: 860px; }
+
+  .cta { margin-top: 64px; border-radius: 24px; padding: 36px; color: #FFFFFF; background: radial-gradient(circle at 100% 0%, rgba(242, 69, 154, 0.4) 0%, rgba(242, 69, 154, 0) 45%), var(--grad); display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; }
+  .cta h2 { margin: 0 0 12px; font-size: clamp(24px, 3vw, 30px); line-height: 1.2; }
+  .cta p { margin: 0; }
+  .cta .who { font-weight: 600; margin-bottom: 8px; }
+  .cta ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .cta li { display: flex; align-items: center; gap: 10px; }
+  .cta li a { font-weight: 600; text-decoration: none; overflow-wrap: anywhere; display: inline-flex; min-height: 44px; align-items: center; }
+  .cta li a:hover { text-decoration: underline; }
+  .cta .actions { flex: 0 1 auto; flex-direction: column; }
+
+  /* Pied de page (identique à l'accueil) */
+  footer { background: #0B0C10; color: #C9CDD6; font-size: 14px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; padding-top: 36px; padding-bottom: 36px; }
+  .foot .brand { font-size: 20px; color: #FFFFFF; text-decoration: none; }
+  .foot nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .foot nav a { text-decoration: none; padding: 10px 0; }
+  .foot nav a:hover { text-decoration: underline; }
+  .copy { color: #8E94A0; }
+
+  @media (max-width: 560px) {
+    .wrap { padding-left: 16px; padding-right: 16px; }
+    .links { order: 3; flex-basis: 100%; }
+    .links .opt { display: none; }
+    .hero-body { padding-top: 28px; padding-bottom: 56px; gap: 24px; }
+    .hero-icon { order: -1; width: 88px; height: 88px; border-radius: 22px; }
+    .lead { font-size: 17px; }
+    .actions, .actions .btn { width: 100%; }
+    section.block { padding-top: 48px; }
+    .card { padding: 20px; }
+    .cta { padding: 24px 20px; margin-top: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+  <symbol id="i-summary" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-lines" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+  <symbol id="i-steth" viewBox="0 0 24 24"><path d="M6 3H5v6a4 4 0 0 0 8 0V3h-1"/><path d="M9 13v2a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="11" r="2"/></symbol>
+  <symbol id="i-tooth" viewBox="0 0 24 24"><path d="M7 3C4.5 3 3 5 3 7.5c0 3 1.5 4.5 2 7 .5 3 1 6.5 3 6.5s2-4 4-4 2 4 4 4 2.5-3.5 3-6.5c.5-2.5 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3Z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 12l2-6h10l2 6"/><rect x="3" y="12" width="18" height="6" rx="2"/><path d="M6 18v2M18 18v2"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M5 3v5a2 2 0 0 0 4 0V3M7 10v11M17 21V3c-2 1-3 3.5-3 7h3"/></symbol>
+  <symbol id="i-spa" viewBox="0 0 24 24"><path d="M11 3l1.8 4.7 4.7 1.8-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8Z"/><path d="M18 14l.8 2.2 2.2.8-2.2.8L18 20l-.8-2.2-2.2-.8 2.2-.8Z"/></symbol>
+  <symbol id="i-school" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5Z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v5"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5 11v9h14v-9"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></symbol>
+</svg>
+
+<!-- ======================= FRANÇAIS ======================= -->
+<div class="lang" id="fr" lang="fr">
+<header class="hero">
+  <div class="wrap topbar">
+    <a class="logo" href="../#fr"><span class="logo-mark brand" aria-hidden="true">B</span><span class="logo-name brand">BerboLabs</span></a>
+    <nav class="links" aria-label="Navigation principale">
+      <a class="opt" href="../#apps-fr">Nos projets</a>
+      <a href="#fr" aria-current="page">Assistant WhatsApp</a>
+    </nav>
+    <span class="switch" role="group" aria-label="Langue">
+      <a href="#fr" aria-current="true">FR</a>
+      <a href="#en" lang="en" hreflang="en">EN</a>
+    </span>
+  </div>
+  <div class="wrap hero-body">
+    <div class="hero-text on-grad">
+      <p class="eyebrow">BerboLabs · Assistant WhatsApp</p>
+      <h1>L'assistant WhatsApp qui ne dort jamais</h1>
+      <p class="lead">Il répond à vos clients en quelques secondes, 24 h/24 et 7 j/7, dans leur langue, et vous transmet des clients déjà qualifiés.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="https://wa.me/213770731822?text=Bonjour%2C%20je%20souhaite%20tester%20l%27assistant%20WhatsApp%20BerboLabs."><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Essayer gratuitement sur WhatsApp</a>
+        <a class="btn btn-line" href="mailto:berbolabs@gmail.com?subject=Assistant%20WhatsApp%20BerboLabs"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Nous écrire par email</a>
+      </div>
+    </div>
+    <img class="hero-icon" src="../assets/icons/assistant-whatsapp-icone.svg" width="160" height="160" alt="Icône de l'assistant WhatsApp BerboLabs : une bulle de discussion avec « 24/7 »">
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="block" aria-labelledby="pb-fr">
+    <h2 id="pb-fr">Le problème</h2>
+    <p>Vos clients vous écrivent de plus en plus sur WhatsApp. Le soir, le week-end ou dans les périodes chargées, votre équipe ne peut pas répondre à tout le monde à temps. Chaque message sans réponse est un client qui peut partir ailleurs.</p>
+  </section>
+
+  <section class="block" aria-labelledby="how-fr">
+    <h2 id="how-fr">Comment ça marche</h2>
+    <ol class="grid steps" style="list-style:none;margin:0;padding:0">
+      <li class="card"><div class="badge-ico"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></div><p class="step-num">Étape 1</p><p>Votre client vous écrit sur WhatsApp, à n'importe quelle heure.</p></li>
+      <li class="card"><div class="badge-ico"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></div><p class="step-num">Étape 2</p><p>L'assistant lui répond en quelques secondes, comprend sa demande et pose les bonnes questions, sans jamais répéter une question déjà répondue.</p></li>
+      <li class="card"><div class="badge-ico"><svg class="ico" aria-hidden="true"><use href="#i-summary"/></svg></div><p class="step-num">Étape 3</p><p>Vous recevez sur WhatsApp un résumé prêt : nom, besoin, détails, délai, numéro du client et priorité (chaud, tiède, froid).</p></li>
+    </ol>
+  </section>
+
+  <section class="block" aria-labelledby="pf-fr">
+    <h2 id="pf-fr">Points forts</h2>
+    <ul class="grid features" style="list-style:none;margin:0;padding:0">
+      <li class="card feature"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><p>Répond 24 h/24, 7 j/7, même les week-ends et jours fériés.</p></li>
+      <li class="card feature"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><p>Parle la langue de chaque client : français, arabe, darija algérienne, anglais et bien d'autres. Il change de langue automatiquement.</p></li>
+      <li class="card feature"><svg class="ico" aria-hidden="true"><use href="#i-lines"/></svg><p>Comprend les clients pressés qui donnent tout dans un seul message.</p></li>
+      <li class="card feature"><svg class="ico" aria-hidden="true"><use href="#i-person"/></svg><p>Transfère vers un humain dès que le client le demande.</p></li>
+      <li class="card feature"><svg class="ico" aria-hidden="true"><use href="#i-cross"/></svg><p>Reconnaît une urgence médicale et conseille d'appeler les secours (cliniques).</p></li>
+      <li class="card feature"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><p>Fonctionne sur votre propre numéro WhatsApp professionnel, via l'API officielle de Meta.</p></li>
+      <li class="card feature"><svg class="ico" aria-hidden="true"><use href="#i-team"/></svg><p>Ne remplace pas votre équipe : il la soulage et lui transmet des clients qualifiés.</p></li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="sec-fr">
+    <h2 id="sec-fr">Secteurs</h2>
+    <ul class="grid sectors" style="list-style:none;margin:0;padding:0">
+      <li class="card sector"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Agences immobilières</li>
+      <li class="card sector"><svg class="ico" aria-hidden="true"><use href="#i-steth"/></svg>Cliniques et cabinets médicaux</li>
+      <li class="card sector"><svg class="ico" aria-hidden="true"><use href="#i-tooth"/></svg>Cabinets dentaires</li>
+      <li class="card sector"><svg class="ico" aria-hidden="true"><use href="#i-car"/></svg>Automobile</li>
+      <li class="card sector"><svg class="ico" aria-hidden="true"><use href="#i-food"/></svg>Restaurants et hôtels</li>
+      <li class="card sector"><svg class="ico" aria-hidden="true"><use href="#i-spa"/></svg>Beauté et spa</li>
+      <li class="card sector"><svg class="ico" aria-hidden="true"><use href="#i-school"/></svg>Écoles et centres de formation</li>
+      <li class="card sector more"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg>Et bien d'autres commerces</li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="demo-fr" id="demos-fr">
+    <h2 id="demo-fr">Démos vidéo</h2>
+    <div class="tabs" role="tablist" aria-label="Choisir une démo">
+      <button type="button" role="tab" aria-selected="true" data-i="0">Français</button>
+      <button type="button" role="tab" aria-selected="false" data-i="1">English</button>
+      <button type="button" role="tab" aria-selected="false" data-i="2">Darija</button>
+    </div>
+    <div class="grid vids">
+      <figure class="vid on"><figcaption>Démo en français (agence immobilière)</figcaption><iframe src="https://www.youtube-nocookie.com/embed/eh1NwZUoRiY" title="Démo en français (agence immobilière)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></figure>
+      <figure class="vid" lang="en"><figcaption>Demo in English</figcaption><iframe src="https://www.youtube-nocookie.com/embed/R8ZioLW49c8" title="Demo in English" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></figure>
+      <figure class="vid"><figcaption>Démo en darija (clinique)</figcaption><iframe src="https://www.youtube-nocookie.com/embed/Xsc_iv27RVk" title="Démo en darija (clinique)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></figure>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="of-fr">
+    <h2 id="of-fr">L'offre</h2>
+    <div class="card offer"><p>Essai gratuit de 7 jours, sans engagement, configuré au nom de votre entreprise et sur votre propre numéro. Ensuite, un abonnement mensuel adapté à votre activité.</p></div>
+  </section>
+
+  <section class="block faq" aria-labelledby="faq-fr">
+    <h2 id="faq-fr">Questions fréquentes</h2>
+    <details><summary>Est-ce que je garde mon numéro WhatsApp ?</summary><p>Oui. L'assistant fonctionne sur votre propre numéro professionnel, via l'API officielle de Meta. Votre équipe peut reprendre une conversation à tout moment.</p></details>
+    <details><summary>Qu'est-ce que je dois faire pour l'installer ?</summary><p>Presque rien : vous validez votre numéro avec un code envoyé par Meta. Nous configurons tout le reste à votre nom.</p></details>
+    <details><summary>Et si l'assistant ne sait pas répondre ?</summary><p>Il transfère la conversation à votre équipe. Le client peut aussi demander un conseiller à tout moment.</p></details>
+    <details><summary>Que se passe-t-il après les 7 jours ?</summary><p>Si l'assistant vous convient, vous passez à l'abonnement mensuel. Sinon, nous le désactivons, sans frais.</p></details>
+    <details><summary>Et les données de mes clients ?</summary><p>Elles servent uniquement à vous transmettre les demandes. Nous ne les vendons pas et ne les utilisons pas à d'autres fins.</p></details>
+    <details><summary>Combien ça coûte ?</summary><p>Le tarif dépend de votre activité et du volume de messages. Écrivez-nous pour un devis.</p></details>
+  </section>
+
+  <section class="cta on-grad" aria-labelledby="ct-fr" id="contact-fr">
+    <div>
+      <h2 id="ct-fr">Contact</h2>
+      <p class="who">BerboLabs</p>
+      <ul>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>Téléphone / WhatsApp : <a href="tel:+213770731822">+213 770 73 18 22</a></span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span>Email : <a href="mailto:berbolabs@gmail.com?subject=Assistant%20WhatsApp%20BerboLabs">berbolabs@gmail.com</a></span></li>
+      </ul>
+    </div>
+    <div class="actions">
+      <a class="btn btn-main" href="https://wa.me/213770731822?text=Bonjour%2C%20je%20souhaite%20tester%20l%27assistant%20WhatsApp%20BerboLabs."><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Essayer gratuitement sur WhatsApp</a>
+      <a class="btn btn-line" href="mailto:berbolabs@gmail.com?subject=Assistant%20WhatsApp%20BerboLabs"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Nous écrire par email</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="../#fr">BerboLabs</a>
+    <nav aria-label="Pied de page">
+      <a href="../#apps-fr">Kilomates</a>
+      <a href="../#apps-fr">GUARDIAN SOS</a>
+      <a href="#fr">Assistant WhatsApp</a>
+      <a href="#en" lang="en" hreflang="en">English</a>
+    </nav>
+    <span class="copy">© 2026 BerboLabs · éditeur indépendant</span>
+  </div>
+</footer>
+</div>
+
+<!-- ======================= ENGLISH ======================= -->
+<div class="lang" id="en" lang="en">
+<header class="hero">
+  <div class="wrap topbar">
+    <a class="logo" href="../#en"><span class="logo-mark brand" aria-hidden="true">B</span><span class="logo-name brand">BerboLabs</span></a>
+    <nav class="links" aria-label="Main">
+      <a class="opt" href="../#apps-en">Our projects</a>
+      <a href="#en" aria-current="page">WhatsApp assistant</a>
+    </nav>
+    <span class="switch" role="group" aria-label="Language">
+      <a href="#fr" lang="fr" hreflang="fr">FR</a>
+      <a href="#en" aria-current="true">EN</a>
+    </span>
+  </div>
+  <div class="wrap hero-body">
+    <div class="hero-text on-grad">
+      <p class="eyebrow">BerboLabs · WhatsApp assistant</p>
+      <h1>The WhatsApp assistant that never sleeps</h1>
+      <p class="lead">It replies to your customers within seconds, 24/7, in their language, and passes you customers who are already qualified.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="https://wa.me/213770731822?text=Hello%2C%20I%20would%20like%20to%20try%20the%20BerboLabs%20WhatsApp%20assistant."><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Try it free on WhatsApp</a>
+        <a class="btn btn-line" href="mailto:berbolabs@gmail.com?subject=BerboLabs%20WhatsApp%20assistant"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Email us</a>
+      </div>
+    </div>
+    <img class="hero-icon" src="../assets/icons/assistant-whatsapp-icone.svg" width="160" height="160" alt="BerboLabs WhatsApp assistant icon: a chat bubble showing “24/7”">
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="block" aria-labelledby="pb-en">
+    <h2 id="pb-en">The problem</h2>
+    <p>Your customers are messaging you on WhatsApp more and more. In the evening, at weekends or during busy periods, your team cannot reply to everyone in time. Every unanswered message is a customer who may go elsewhere.</p>
+  </section>
+
+  <section class="block" aria-labelledby="how-en">
+    <h2 id="how-en">How it works</h2>
+    <ol class="grid steps" style="list-style:none;margin:0;padding:0">
+      <li class="card"><div class="badge-ico"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></div><p class="step-num">Step 1</p><p>Your customer messages you on WhatsApp, at any time of day or night.</p></li>
+      <li class="card"><div class="badge-ico"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></div><p class="step-num">Step 2</p><p>The assistant replies within seconds, understands the request and asks the right questions, without ever repeating a question that has already been answered.</p></li>
+      <li class="card"><div class="badge-ico"><svg class="ico" aria-hidden="true"><use href="#i-summary"/></svg></div><p class="step-num">Step 3</p><p>You receive a ready-made summary on WhatsApp: name, need, details, timeframe, the customer's number and priority (hot, warm, cold).</p></li>
+    </ol>
+  </section>
+
+  <section class="block" aria-labelledby="pf-en">
+    <h2 id="pf-en">Key strengths</h2>
+    <ul class="grid features" style="list-style:none;margin:0;padding:0">
+      <li class="card feature"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><p>Replies 24/7, even at weekends and on public holidays.</p></li>
+      <li class="card feature"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><p>Speaks each customer's language: French, Arabic, Algerian Darija, English and many more. It switches language automatically.</p></li>
+      <li class="card feature"><svg class="ico" aria-hidden="true"><use href="#i-lines"/></svg><p>Understands busy customers who give everything in a single message.</p></li>
+      <li class="card feature"><svg class="ico" aria-hidden="true"><use href="#i-person"/></svg><p>Hands over to a human as soon as the customer asks.</p></li>
+      <li class="card feature"><svg class="ico" aria-hidden="true"><use href="#i-cross"/></svg><p>Recognises a medical emergency and advises calling the emergency services (clinics).</p></li>
+      <li class="card feature"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><p>Runs on your own WhatsApp Business number, through Meta's official API.</p></li>
+      <li class="card feature"><svg class="ico" aria-hidden="true"><use href="#i-team"/></svg><p>Does not replace your team: it takes the pressure off and passes them qualified customers.</p></li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="sec-en">
+    <h2 id="sec-en">Industries</h2>
+    <ul class="grid sectors" style="list-style:none;margin:0;padding:0">
+      <li class="card sector"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Real estate agencies</li>
+      <li class="card sector"><svg class="ico" aria-hidden="true"><use href="#i-steth"/></svg>Clinics and medical practices</li>
+      <li class="card sector"><svg class="ico" aria-hidden="true"><use href="#i-tooth"/></svg>Dental practices</li>
+      <li class="card sector"><svg class="ico" aria-hidden="true"><use href="#i-car"/></svg>Automotive</li>
+      <li class="card sector"><svg class="ico" aria-hidden="true"><use href="#i-food"/></svg>Restaurants and hotels</li>
+      <li class="card sector"><svg class="ico" aria-hidden="true"><use href="#i-spa"/></svg>Beauty and spa</li>
+      <li class="card sector"><svg class="ico" aria-hidden="true"><use href="#i-school"/></svg>Schools and training centres</li>
+      <li class="card sector more"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg>And many other businesses</li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="demo-en" id="demos-en">
+    <h2 id="demo-en">Video demos</h2>
+    <div class="tabs" role="tablist" aria-label="Choose a demo">
+      <button type="button" role="tab" aria-selected="true" data-i="0">Français</button>
+      <button type="button" role="tab" aria-selected="false" data-i="1">English</button>
+      <button type="button" role="tab" aria-selected="false" data-i="2">Darija</button>
+    </div>
+    <div class="grid vids">
+      <figure class="vid on"><figcaption>Demo in French (real estate agency)</figcaption><iframe src="https://www.youtube-nocookie.com/embed/eh1NwZUoRiY" title="Demo in French (real estate agency)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></figure>
+      <figure class="vid"><figcaption>Demo in English</figcaption><iframe src="https://www.youtube-nocookie.com/embed/R8ZioLW49c8" title="Demo in English" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></figure>
+      <figure class="vid"><figcaption>Demo in Darija (clinic)</figcaption><iframe src="https://www.youtube-nocookie.com/embed/Xsc_iv27RVk" title="Demo in Darija (clinic)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></figure>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="of-en">
+    <h2 id="of-en">The offer</h2>
+    <div class="card offer"><p>A free 7-day trial, with no commitment, set up in your company's name and on your own number. After that, a monthly subscription tailored to your business.</p></div>
+  </section>
+
+  <section class="block faq" aria-labelledby="faq-en">
+    <h2 id="faq-en">Frequently asked questions</h2>
+    <details><summary>Do I keep my WhatsApp number?</summary><p>Yes. The assistant runs on your own business number, through Meta's official API. Your team can take over a conversation at any time.</p></details>
+    <details><summary>What do I need to do to set it up?</summary><p>Almost nothing: you verify your number with a code sent by Meta. We set up everything else in your name.</p></details>
+    <details><summary>What if the assistant doesn't know the answer?</summary><p>It hands the conversation over to your team. The customer can also ask for an advisor at any time.</p></details>
+    <details><summary>What happens after the 7 days?</summary><p>If the assistant suits you, you move to the monthly subscription. If not, we deactivate it, at no cost.</p></details>
+    <details><summary>What about my customers' data?</summary><p>It is used only to pass the requests on to you. We do not sell it or use it for any other purpose.</p></details>
+    <details><summary>How much does it cost?</summary><p>The price depends on your business and the volume of messages. Write to us for a quote.</p></details>
+  </section>
+
+  <section class="cta on-grad" aria-labelledby="ct-en" id="contact-en">
+    <div>
+      <h2 id="ct-en">Contact</h2>
+      <p class="who">BerboLabs</p>
+      <ul>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>Phone / WhatsApp: <a href="tel:+213770731822">+213 770 73 18 22</a></span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span>Email: <a href="mailto:berbolabs@gmail.com?subject=BerboLabs%20WhatsApp%20assistant">berbolabs@gmail.com</a></span></li>
+      </ul>
+    </div>
+    <div class="actions">
+      <a class="btn btn-main" href="https://wa.me/213770731822?text=Hello%2C%20I%20would%20like%20to%20try%20the%20BerboLabs%20WhatsApp%20assistant."><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Try it free on WhatsApp</a>
+      <a class="btn btn-line" href="mailto:berbolabs@gmail.com?subject=BerboLabs%20WhatsApp%20assistant"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Email us</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="../#en">BerboLabs</a>
+    <nav aria-label="Footer">
+      <a href="../#apps-en">Kilomates</a>
+      <a href="../#apps-en">GUARDIAN SOS</a>
+      <a href="#en">WhatsApp assistant</a>
+      <a href="#fr" lang="fr" hreflang="fr">Français</a>
+    </nav>
+    <span class="copy">© 2026 BerboLabs · independent publisher</span>
+  </div>
+</footer>
+</div>
+
+<script>
+  // Langue : celle de l'adresse (#fr, #en, #demos-fr…), sinon celle du navigateur. Sans JavaScript, les deux versions restent visibles.
+  (function () {
+    var titles = { fr: "Assistant WhatsApp · BerboLabs", en: "WhatsApp assistant · BerboLabs" };
+    function pick() {
+      var h = location.hash.toLowerCase();
+      if (/(^#fr$|-fr$)/.test(h)) return "fr";
+      if (/(^#en$|-en$)/.test(h)) return "en";
+      var langs = navigator.languages || [navigator.language || ""];
+      return String(langs[0] || "").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
+    }
+    function show() {
+      var l = pick();
+      document.getElementById("fr").hidden = l !== "fr";
+      document.getElementById("en").hidden = l !== "en";
+      document.documentElement.lang = l;
+      document.title = titles[l];
+      if (location.hash === "#fr" || location.hash === "#en") window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", show);
+    show();
+
+    // Onglets des démos (téléphone) : une seule vidéo affichée à la fois.
+    Array.prototype.forEach.call(document.querySelectorAll(".tabs"), function (tabs) {
+      var vids = tabs.nextElementSibling, panels = vids.querySelectorAll(".vid"), btns = tabs.querySelectorAll("button");
+      vids.classList.add("js");
+      Array.prototype.forEach.call(btns, function (b) {
+        b.addEventListener("click", function () {
+          var i = +b.getAttribute("data-i");
+          Array.prototype.forEach.call(btns, function (x, k) { x.setAttribute("aria-selected", k === i ? "true" : "false"); });
+          Array.prototype.forEach.call(panels, function (p, k) { p.classList.toggle("on", k === i); });
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
