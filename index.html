@@ -3,64 +3,314 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="BerboLabs is an independent publisher of mobile apps. Our first app, GUARDIAN SOS, is a personal-safety app for Android.">
+<meta name="description" content="BerboLabs is an independent publisher of mobile apps: Kilomates (train together with athletes around the world) and GUARDIAN SOS (personal safety).">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#111318">
 <title>BerboLabs</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/SpaceGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 760px; margin: 0 auto; padding: 24px 16px; color: #1b1b1f; background: #fff; }
-  h1 { font-size: 1.8rem; margin-bottom: 0.2rem; } h2 { font-size: 1.2rem; margin-top: 2rem; } h3 { font-size: 1.05rem; margin: 0 0 0.3rem; }
-  nav { display: flex; flex-wrap: wrap; gap: 16px; padding-bottom: 12px; margin-bottom: 8px; border-bottom: 1px solid #ccc; }
-  nav a { text-decoration: none; font-weight: 600; }
-  .tagline { color: #555; margin-top: 0; }
-  .card { border: 1px solid #ccc; border-radius: 12px; padding: 16px; margin: 1rem 0; }
-  .card p { margin: 0.4rem 0; }
-  .note { font-size: 0.9rem; color: #555; }
-  .links a { display: inline-block; margin: 6px 12px 6px 0; padding: 8px 14px; border: 1px solid #ccc; border-radius: 10px; font-weight: 600; text-decoration: none; }
-  hr { margin: 3rem 0; border: 0; border-top: 1px solid #ccc; }
-  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #ccc; font-size: 0.9rem; color: #555; }
-  @media (prefers-color-scheme: dark) {
-    body { background: #121214; color: #ececf1; } a { color: #8ab4ff; }
-    nav, hr, footer, .card, .links a { border-color: #444; }
-    .tagline, footer, .note { color: #a0a0aa; }
+  @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/SpaceGrotesk-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+  :root { --bg: #F6F7F4; --text: #111318; --band-edge: transparent; --ink: #111318; --lemon: #C8F135; --sky: #7FD4FF; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0B0C10; --text: #FFFFFF; --band-edge: #2A2E38; } }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; background: var(--bg); color: var(--text); }
+  h1, h2, h3, .brand { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; font-weight: 700; }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid var(--lemon); outline-offset: 3px; }
+  img { display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .lang[hidden] { display: none; }
+
+  /* Bandeau */
+  .hero {
+    color: #FFFFFF;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(200, 241, 53, 0.32) 0%, rgba(200, 241, 53, 0) 40%),
+      radial-gradient(circle at 68% 95%, rgba(127, 212, 255, 0.30) 0%, rgba(127, 212, 255, 0) 42%),
+      #111318;
+  }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; padding-top: 20px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--lemon); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .logo-name { font-size: 20px; }
+  .nav { display: flex; align-items: center; gap: 20px; font-size: 15px; font-weight: 600; }
+  .nav > a { text-decoration: none; }
+  .nav > a:hover { text-decoration: underline; }
+  .switch { display: flex; gap: 4px; background: rgba(255, 255, 255, 0.12); border-radius: 999px; padding: 4px; }
+  .switch a { padding: 6px 14px; border-radius: 999px; font-size: 14px; text-decoration: none; min-width: 44px; text-align: center; }
+  .switch a[aria-current="true"] { background: #FFFFFF; color: var(--ink); }
+  .hero-body { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; padding-top: 64px; padding-bottom: 88px; }
+  .hero-text { flex: 1 1 480px; min-width: 0; }
+  .eyebrow { margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lemon); }
+  .hero h1 { margin: 0; font-size: clamp(34px, 6vw, 64px); line-height: 1.04; }
+  .lead { margin: 20px 0 0; font-size: 18px; max-width: 520px; color: #D5D9E0; }
+  .icons { flex: 0 1 300px; display: flex; gap: 20px; justify-content: center; padding-bottom: 28px; }
+  .icons img { width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5); }
+  .icons img:first-child { transform: rotate(-6deg); box-shadow: 0 0 0 1px #3A3F4B, 0 20px 40px rgba(0, 0, 0, 0.5); }
+  .icons img:last-child { transform: translateY(28px) rotate(5deg); }
+
+  /* Applications */
+  main { padding-top: 64px; padding-bottom: 80px; display: flex; flex-direction: column; gap: 28px; }
+  main > h2 { margin: 0; font-size: 32px; line-height: 1.2; }
+  .band { border-radius: 24px; color: #FFFFFF; padding: 36px; display: flex; flex-wrap: wrap; gap: 28px 40px; border: 1px solid var(--band-edge); }
+  .band-text { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .band-text p { margin: 0; }
+  .band-head { display: flex; align-items: center; gap: 16px; }
+  .band-head img { width: 64px; height: 64px; border-radius: 16px; flex-shrink: 0; }
+  .band-head h3 { margin: 0; font-size: 30px; line-height: 1.15; }
+  .status { font-size: 14px; font-weight: 600; }
+  .band-links { flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+  .btn { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 1.5px solid; }
+  .btn:hover { filter: brightness(1.1); }
+  .tag { font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.16); }
+  .contact { margin: 6px 0 0; font-size: 14px; }
+  .contact a { color: #FFFFFF; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+  .contact a:hover { text-decoration: underline; }
+  .note { display: block; }
+
+  .km { background: #111318; }
+  .km .band-head img { box-shadow: 0 0 0 1px #3A3F4B; }
+  .km .status { color: var(--lemon); }
+  .km .band-text p { color: #E4E6EB; }
+  .km .band-text p.muted, .km .contact { color: #B4B9C4; }
+  .km .btn { border-color: #3A3F4B; }
+  .km .btn.main { background: var(--lemon); border-color: var(--lemon); color: var(--ink); }
+
+  .gs { background: linear-gradient(135deg, #1E2A6B 0%, #0A0F24 100%); }
+  .gs .status { color: var(--sky); }
+  .gs .band-text p { color: #E2E6F5; }
+  .gs .band-text p.muted, .gs .contact { color: #AEB6D6; }
+  .gs .warn { padding: 10px 14px; border-radius: 12px; background: rgba(229, 72, 59, 0.18); border: 1px solid rgba(255, 138, 128, 0.45); font-size: 15px; color: #FFFFFF; }
+  .gs .btn { border-color: #4A5590; }
+  .gs .btn.main { background: var(--sky); border-color: var(--sky); color: #0A0F24; }
+
+  /* Pied de page */
+  footer { background: #0B0C10; color: #C9CDD6; font-size: 14px; border-top: 1px solid var(--band-edge); }
+  .foot { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; padding-top: 36px; padding-bottom: 36px; }
+  .foot .brand { font-size: 20px; color: #FFFFFF; }
+  .foot nav { display: flex; flex-wrap: wrap; gap: 20px; }
+  .foot nav a { text-decoration: none; }
+  .foot nav a:hover { text-decoration: underline; }
+  .copy { color: #8E94A0; }
+
+  @media (max-width: 560px) {
+    .wrap { padding-left: 16px; padding-right: 16px; }
+    .nav > a { display: none; }
+    .hero-body { padding-top: 40px; padding-bottom: 56px; gap: 32px; }
+    .lead { font-size: 17px; }
+    .icons { flex-basis: 100%; justify-content: flex-start; padding-left: 8px; }
+    .icons img { width: 84px; height: 84px; border-radius: 20px; }
+    .icons img:last-child { transform: translateY(16px) rotate(5deg); }
+    main { padding-top: 40px; gap: 20px; }
+    main > h2 { font-size: 26px; }
+    .band { padding: 24px 20px; border-radius: 20px; }
+    .band-head img { width: 56px; height: 56px; border-radius: 14px; }
+    .band-head h3 { font-size: 24px; }
+    .btn { justify-content: center; }
   }
 </style>
 </head>
 <body>
-<nav><a href="#en">English</a><a href="#fr">Français</a></nav>
 
-<section id="en">
-<h1>BerboLabs</h1>
-<p class="tagline">An independent publisher of mobile apps.</p>
+<!-- ======================= ENGLISH ======================= -->
+<div class="lang" id="en" lang="en">
+<header class="hero">
+  <div class="wrap topbar">
+    <a class="logo" href="#en"><span class="logo-mark brand" aria-hidden="true">B</span><span class="logo-name brand">BerboLabs</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#apps-en">Our apps</a>
+      <span class="switch" role="group" aria-label="Language">
+        <a href="#fr" lang="fr" hreflang="fr">FR</a>
+        <a href="#en" aria-current="true">EN</a>
+      </span>
+    </nav>
+  </div>
+  <div class="wrap hero-body">
+    <div class="hero-text">
+      <p class="eyebrow">Independent publisher</p>
+      <h1>Useful mobile apps, made with care.</h1>
+      <p class="lead">BerboLabs is an independent publisher of mobile apps for Android and iPhone.</p>
+    </div>
+    <div class="icons" aria-hidden="true">
+      <img src="assets/icons/kilomates.png" width="132" height="132" alt="">
+      <img src="assets/icons/guardian-sos.png" width="132" height="132" alt="">
+    </div>
+  </div>
+</header>
 
-<h2>Our apps</h2>
-<div class="card">
-  <h3>GUARDIAN SOS</h3>
-  <p>A personal-safety app for Android. In one discreet gesture, it sends an emergency SMS with your position to the people you chose, even when the screen is off or the phone is locked. It can also place an automatic emergency call.</p>
-  <p>No account, no server, no ads. Free to use, with an optional Premium upgrade.</p>
-  <p><strong>Important:</strong> GUARDIAN SOS is an aid. It does not replace the emergency services.</p>
-  <p class="links"><a href="guardian-sos/">About the app</a><a href="guardian-sos/how-to-use.html">How to use</a><a href="guardian-sos/privacy-policy.html">Privacy Policy</a></p>
-  <p>Contact: <a href="mailto:guardian.sos.support@gmail.com">guardian.sos.support@gmail.com</a><br><span class="note">This mailbox is not monitored in real time. In an emergency, contact your local emergency services.</span></p>
+<main class="wrap" id="apps-en">
+  <h2>Our apps</h2>
+
+  <article class="band km">
+    <div class="band-text">
+      <div class="band-head">
+        <img src="assets/icons/kilomates.png" width="64" height="64" alt="">
+        <div>
+          <h3>Kilomates</h3>
+          <span class="status">Coming soon to Android and iPhone</span>
+        </div>
+      </div>
+      <p>Kilomates connects athletes around the world to train together, remotely and each on their own schedule: find a partner, challenge each other, stay motivated. Running and home workouts.</p>
+      <p class="muted">Free, with an optional Premium subscription.</p>
+    </div>
+    <div class="band-links">
+      <a class="btn main" href="https://berbolabs.github.io/kilomates-legal/privacy-policy.html#en">Privacy Policy</a>
+      <a class="btn" href="https://berbolabs.github.io/kilomates-legal/terms.html#en">Terms of Use</a>
+      <a class="btn" href="https://berbolabs.github.io/kilomates-legal/delete-account.html#en">Delete my account</a>
+      <p class="contact">Contact: <a href="mailto:kilomates.support@gmail.com">kilomates.support@gmail.com</a></p>
+    </div>
+  </article>
+
+  <article class="band gs">
+    <div class="band-text">
+      <div class="band-head">
+        <img src="assets/icons/guardian-sos.png" width="64" height="64" alt="">
+        <div>
+          <h3>GUARDIAN SOS</h3>
+          <span class="status">Android</span>
+        </div>
+      </div>
+      <p>A personal-safety app for Android. In one discreet gesture, it sends an emergency SMS with your position to the people you chose, even when the screen is off or the phone is locked. It can also place an automatic emergency call.</p>
+      <p class="muted">No account, no server, no ads. Free to use, with an optional Premium upgrade.</p>
+      <p class="warn"><strong>Important:</strong> GUARDIAN SOS is an aid. It does not replace the emergency services.</p>
+    </div>
+    <div class="band-links">
+      <a class="btn main" href="guardian-sos/">About the app</a>
+      <a class="btn" href="guardian-sos/how-to-use.html">How to use</a>
+      <a class="btn" href="guardian-sos/privacy-policy.html">Privacy Policy</a>
+      <p class="contact">Contact: <a href="mailto:guardian.sos.support@gmail.com">guardian.sos.support@gmail.com</a>
+        <span class="note">This mailbox is not monitored in real time. In an emergency, contact your local emergency services.</span></p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="brand">BerboLabs</span>
+    <nav aria-label="Footer">
+      <a href="#apps-en">Kilomates</a>
+      <a href="#apps-en">GUARDIAN SOS</a>
+      <a href="#fr" lang="fr" hreflang="fr">Français</a>
+    </nav>
+    <span class="copy">© 2026 BerboLabs · independent publisher</span>
+  </div>
+</footer>
 </div>
 
-</section>
+<!-- ======================= FRANÇAIS ======================= -->
+<div class="lang" id="fr" lang="fr">
+<header class="hero">
+  <div class="wrap topbar">
+    <a class="logo" href="#fr"><span class="logo-mark brand" aria-hidden="true">B</span><span class="logo-name brand">BerboLabs</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#apps-fr">Nos applications</a>
+      <span class="switch" role="group" aria-label="Langue">
+        <a href="#fr" aria-current="true">FR</a>
+        <a href="#en" lang="en" hreflang="en">EN</a>
+      </span>
+    </nav>
+  </div>
+  <div class="wrap hero-body">
+    <div class="hero-text">
+      <p class="eyebrow">Éditeur indépendant</p>
+      <h1>Des applications mobiles utiles, faites avec soin.</h1>
+      <p class="lead">BerboLabs est un éditeur indépendant d'applications mobiles pour Android et iPhone.</p>
+    </div>
+    <div class="icons" aria-hidden="true">
+      <img src="assets/icons/kilomates.png" width="132" height="132" alt="">
+      <img src="assets/icons/guardian-sos.png" width="132" height="132" alt="">
+    </div>
+  </div>
+</header>
 
-<hr>
+<main class="wrap" id="apps-fr">
+  <h2>Nos applications</h2>
 
-<section id="fr" lang="fr">
-<h1>BerboLabs</h1>
-<p class="tagline">Un éditeur indépendant d'applications mobiles.</p>
+  <article class="band km">
+    <div class="band-text">
+      <div class="band-head">
+        <img src="assets/icons/kilomates.png" width="64" height="64" alt="">
+        <div>
+          <h3>Kilomates</h3>
+          <span class="status">Bientôt sur Android et iPhone</span>
+        </div>
+      </div>
+      <p>Kilomates met en relation des sportifs du monde entier pour s'entraîner ensemble, à distance et chacun à son heure : trouver un partenaire, se lancer des défis, se motiver. Course à pied et sport à la maison.</p>
+      <p class="muted">Gratuite, avec un abonnement Premium facultatif.</p>
+    </div>
+    <div class="band-links">
+      <a class="btn main" href="https://berbolabs.github.io/kilomates-legal/privacy-policy.html">Politique de confidentialité</a>
+      <a class="btn" href="https://berbolabs.github.io/kilomates-legal/terms.html">Conditions d'utilisation</a>
+      <a class="btn" href="https://berbolabs.github.io/kilomates-legal/delete-account.html">Supprimer mon compte</a>
+      <p class="contact">Contact : <a href="mailto:kilomates.support@gmail.com">kilomates.support@gmail.com</a></p>
+    </div>
+  </article>
 
-<h2>Nos applications</h2>
-<div class="card">
-  <h3>GUARDIAN SOS</h3>
-  <p>Une application de sécurité personnelle pour Android. En un geste discret, elle envoie un SMS d'urgence avec votre position aux personnes que vous avez choisies, même écran éteint ou téléphone verrouillé. Elle peut aussi lancer un appel d'urgence automatique.</p>
-  <p>Aucun compte, aucun serveur, aucune publicité. Gratuite, avec une version Premium facultative.</p>
-  <p><strong>Important :</strong> GUARDIAN SOS est une aide, pas un remplaçant des services de secours.</p>
-  <p class="links"><a href="guardian-sos/">Présentation de l'application</a><a href="guardian-sos/how-to-use.html">Guide d'utilisation (en anglais)</a><a href="guardian-sos/privacy-policy.html">Politique de confidentialité</a></p>
-  <p>Contact : <a href="mailto:guardian.sos.support@gmail.com">guardian.sos.support@gmail.com</a><br><span class="note">Cette boîte n'est pas surveillée en temps réel. En cas d'urgence, contactez les services d'urgence de votre pays.</span></p>
+  <article class="band gs">
+    <div class="band-text">
+      <div class="band-head">
+        <img src="assets/icons/guardian-sos.png" width="64" height="64" alt="">
+        <div>
+          <h3>GUARDIAN SOS</h3>
+          <span class="status">Android</span>
+        </div>
+      </div>
+      <p>Une application de sécurité personnelle pour Android. En un geste discret, elle envoie un SMS d'urgence avec votre position aux personnes que vous avez choisies, même écran éteint ou téléphone verrouillé. Elle peut aussi lancer un appel d'urgence automatique.</p>
+      <p class="muted">Aucun compte, aucun serveur, aucune publicité. Gratuite, avec une version Premium facultative.</p>
+      <p class="warn"><strong>Important :</strong> GUARDIAN SOS est une aide, pas un remplaçant des services de secours.</p>
+    </div>
+    <div class="band-links">
+      <a class="btn main" href="guardian-sos/">Présentation</a>
+      <a class="btn" href="guardian-sos/how-to-use.html" hreflang="en">Guide d'utilisation <span class="tag" lang="en" title="Page en anglais">EN</span><span class="sr-only">(page en anglais)</span></a>
+      <a class="btn" href="guardian-sos/privacy-policy.html#fr">Politique de confidentialité</a>
+      <p class="contact">Contact : <a href="mailto:guardian.sos.support@gmail.com">guardian.sos.support@gmail.com</a>
+        <span class="note">Cette boîte n'est pas surveillée en temps réel. En cas d'urgence, contactez les services d'urgence de votre pays.</span></p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="brand">BerboLabs</span>
+    <nav aria-label="Pied de page">
+      <a href="#apps-fr">Kilomates</a>
+      <a href="#apps-fr">GUARDIAN SOS</a>
+      <a href="#en" lang="en" hreflang="en">English</a>
+    </nav>
+    <span class="copy">© 2026 BerboLabs · éditeur indépendant</span>
+  </div>
+</footer>
 </div>
 
-</section>
-
-<footer>© BerboLabs</footer>
+<script>
+  // Une seule langue affichée : celle de l'adresse (#fr, #en, #apps-fr…), sinon celle du navigateur.
+  // Sans JavaScript, les deux versions restent visibles l'une sous l'autre.
+  (function () {
+    function pick() {
+      var h = location.hash.toLowerCase();
+      if (/(^#fr$|-fr$)/.test(h)) return "fr";
+      if (/(^#en$|-en$)/.test(h)) return "en";
+      var langs = navigator.languages || [navigator.language || ""];
+      return String(langs[0] || "").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
+    }
+    function show() {
+      var l = pick();
+      document.getElementById("fr").hidden = l !== "fr";
+      document.getElementById("en").hidden = l !== "en";
+      document.documentElement.lang = l;
+      if (location.hash === "#fr" || location.hash === "#en") window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", show);
+    show();
+  })();
+</script>
 </body>
 </html>
