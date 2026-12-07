@@ -4,26 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GUARDIAN SOS – Privacy Policy / Politique de confidentialité</title>
-<style>
-  body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 760px; margin: 0 auto; padding: 24px 16px; color: #1b1b1f; background: #fff; }
-  h1 { font-size: 1.6rem; } h2 { font-size: 1.2rem; margin-top: 2rem; }
-  .lang { margin: 1rem 0 2rem; }
-  nav a { margin-right: 12px; }
-  hr { margin: 3rem 0; border: 0; border-top: 1px solid #ccc; }
-  @media (prefers-color-scheme: dark) { body { background: #121214; color: #ececf1; } a { color: #8ab4ff; } hr { border-color: #444; } }
-</style>
+<meta name="theme-color" content="#0f1328" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../assets/icons/guardian-sos.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav style="display:flex;flex-wrap:wrap;gap:16px"><a href="index.html">Home</a><a href="how-to-use.html">How to use</a><a href="#en">English</a><a href="#fr">Français</a></nav>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="../assets/icons/guardian-sos.png" alt="" width="44" height="44">GUARDIAN SOS</a>
+    <nav class="site-nav" aria-label="GUARDIAN SOS">
+      <a href="index.html">Home</a>
+      <a href="how-to-use.html">How to use</a>
+      <a href="privacy-policy.html" aria-current="page">Privacy Policy</a>
+      <a class="back" href="../">← BerboLabs</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
 
-<section id="en" class="lang">
+<div id="en" class="lang-block">
 <h1>GUARDIAN SOS – Privacy Policy</h1>
+<p class="lang-switch">English · <a href="#fr" hreflang="fr" lang="fr">Français</a></p>
 <p>Publisher: BerboLabs · Contact: <a href="mailto:guardian.sos.support@gmail.com">guardian.sos.support@gmail.com</a><br>
 Last updated: 2026-12-07</p>
 
+<section class="card">
 <h2>In short</h2>
 <p>GUARDIAN SOS has no account, no server and no analytics. The publisher does not collect your personal data and never receives it. If you choose SMS recipients, the only information that leaves your phone is the emergency SMS (your message and your position) that you trigger yourself: it goes to the contacts you chose, through your mobile carrier. Everything else you enter stays on your phone. Premium purchases are handled by Google Play (see “Purchases” below).</p>
-
+<p>GUARDIAN SOS exists for Android and iPhone. Unless a section says otherwise, this policy describes the Android app. The <a href="#ios">iPhone (iOS)</a> section lists what differs on iPhone.</p>
+</section>
+<section class="card">
 <h2>What the app stores on your phone</h2>
 <ul>
   <li>The phone numbers (and optional names) of the people you choose to alert.</li>
@@ -31,11 +42,13 @@ Last updated: 2026-12-07</p>
   <li>Your cancellation PIN and, optionally, a second PIN, kept in the Android secure storage of the device.</li>
 </ul>
 <p>This data is never sent to the publisher. It is deleted when you uninstall the app or clear its data. It is not included in Android or Google backups.</p>
-
+</section>
+<section class="card">
 <h2>What happens during an alert</h2>
 <p>When an alert is triggered and you have selected SMS recipients, the app sends a text message (SMS) containing your message and your position (a map link) <strong>only to the contacts you selected</strong>, using your phone's SMS service and your mobile plan. The map link opens in the recipient's own map application or browser. You can use the SMS alert, the automatic emergency call, or both. If you enabled the automatic emergency call, the app places a phone call to the single number you chose. These messages and calls travel through your mobile carrier like any other SMS or call. The publisher never receives them.</p>
-
-<h2>Permissions and why they are needed</h2>
+</section>
+<section class="card">
+<h2>Permissions and why they are needed (Android)</h2>
 <ul>
   <li><strong>SMS</strong> – to send the alert message and your position to the contacts you chose, if you choose SMS recipients. The app only sends SMS: it does not read or receive your messages.</li>
   <li><strong>Phone call</strong> – to place the automatic emergency call, only if you turned it on.</li>
@@ -48,42 +61,64 @@ Last updated: 2026-12-07</p>
   <li><strong>Battery settings shortcut</strong> – the app can open Android's battery settings so that you can allow it to keep running in the background. The choice is yours.</li>
 </ul>
 <p>The app does not request internet access.</p>
-
+</section>
+<section class="card">
 <h2>Third parties</h2>
 <p>The app contains no advertising, no analytics and no tracking. The voice trigger uses an open-source speech engine (Vosk) that runs offline on the device. To get your position, the app uses Android's location services, which on most phones are provided by Google Play services on the device. Their handling of location follows Google's own settings and policies; the app itself sends nothing to Google.</p>
-
-<h2>Purchases</h2>
+</section>
+<section class="card">
+<h2>Purchases (Android)</h2>
 <p>Premium (a monthly or yearly subscription, or a one-time lifetime purchase) is bought through Google Play. The payment is processed by Google, under Google's own terms and <a href="https://policies.google.com/privacy">privacy policy</a>.</p>
 <p>The app never sees your name, your payment method or your address. From Google Play, on your phone, it receives only its own Premium purchases (which offer, and whether it is active). It keeps on the phone only your Premium status (active or not, and when it was last checked) and sends nothing about your purchase to anyone.</p>
 <p>The publisher receives no personal data about you from the app. Like every Google Play developer, the publisher only sees the order and sales reports Google provides (for example order number, product, price, date and country); never your payment details.</p>
-
+</section>
+<section class="card">
+<h2 id="ios">iPhone (iOS)</h2>
+<p>The iPhone app follows the same principles: no account, no server, no analytics, no advertising and no tracking, and the publisher receives none of your data. Here is what differs from Android.</p>
+<ul>
+  <li><strong>Sending the alert</strong> – iPhone does not let apps send SMS by themselves. GUARDIAN SOS opens Apple's Messages screen, already filled in with your contacts, your message and your position. Nothing is sent until you tap <strong>Send</strong>. If you build a shortcut in Apple's Shortcuts app that sends the message itself, the message is sent when you run that shortcut, and iPhone may ask you to confirm. There is no automatic emergency call on iPhone.</li>
+  <li><strong>Permissions</strong> – <strong>Location</strong>: to add your position to the alert, only while you use the app or run a GUARDIAN shortcut, never in the background. Your position comes from Apple's Location Services on the iPhone; the app itself sends nothing to Apple. <strong>Contacts</strong>: to let you pick the people to alert; only the numbers you choose are kept, on your iPhone. <strong>Notifications</strong>: after an alert, to remind you to send your updated position; these reminders are scheduled on your iPhone. On iPhone, the app does not ask for the microphone, the camera or your photos.</li>
+  <li><strong>PIN and backups</strong> – your PINs are stored in the iOS keychain, for this device only. The app's data (contacts, message, settings) is excluded from iCloud and computer (Finder or iTunes) backups. After restoring a backup or moving to a new iPhone, GUARDIAN SOS starts fresh and must be set up again.</li>
+  <li><strong>Siri and Shortcuts</strong> – when you start GUARDIAN SOS with Siri, the Action button, Back Tap or a shortcut, your request is handled by iOS, under Apple's own privacy policy. The app only receives the request to start the alert. It never receives a recording of your voice.</li>
+  <li><strong>Purchases</strong> – on iPhone, Premium (a monthly or yearly subscription, or a one-time lifetime purchase) is bought through the App Store. The payment is processed by Apple, under Apple's own terms and <a href="https://www.apple.com/legal/privacy/">privacy policy</a>. The app never sees your name, your payment method or your address: from the App Store, it receives only its own Premium purchases, and keeps on the iPhone only your Premium status. Like every App Store developer, the publisher only sees the sales reports Apple provides (for example product, price, date and country); never your payment details. Premium may not be available yet in every version or country.</li>
+</ul>
+</section>
+<section class="card">
 <h2>Your choices and rights</h2>
 <p>The publisher holds none of your data, so there is nothing to access, correct or delete on our side. You control everything inside the app: you can edit or delete your contacts, your message and your settings at any time, and you can remove all data by uninstalling the app or clearing its data. If you have a question, contact us at the address below.</p>
-
+</section>
+<section class="card">
 <h2>Children</h2>
 <p>The app is intended for adults (18 and over) and is not directed at children. It does not knowingly collect any data from anyone.</p>
-
+</section>
+<section class="card notice">
 <h2>Important notice</h2>
 <p>GUARDIAN SOS is an aid and not a replacement for the emergency services. Delivery of SMS, calls and position depends on your phone, the network, SIM credit, battery and GPS signal.</p>
-
+</section>
+<section class="card">
 <h2>Changes</h2>
 <p>If this policy changes, the new version will be published at this address with an updated date.</p>
-
+</section>
+<section class="card">
 <h2>Contact</h2>
 <p>BerboLabs – <a href="mailto:guardian.sos.support@gmail.com">guardian.sos.support@gmail.com</a><br>
 This mailbox is not monitored in real time. In an emergency, contact your local emergency services.</p>
 </section>
+</div>
 
-<hr>
 
-<section id="fr" class="lang" lang="fr">
+<div id="fr" class="lang-block" lang="fr">
 <h1>GUARDIAN SOS – Politique de confidentialité</h1>
+<p class="lang-switch"><a href="#en" hreflang="en" lang="en">English</a> · Français</p>
 <p>Éditeur : BerboLabs · Contact : <a href="mailto:guardian.sos.support@gmail.com">guardian.sos.support@gmail.com</a><br>
 Dernière mise à jour : 07/12/2026</p>
 
+<section class="card">
 <h2>En bref</h2>
 <p>GUARDIAN SOS n'a ni compte, ni serveur, ni outil de mesure d'audience. L'éditeur ne collecte pas vos données personnelles et ne les reçoit jamais. Si vous choisissez des destinataires SMS, la seule information qui quitte votre téléphone est le SMS d'urgence (votre message et votre position) que vous déclenchez vous-même : il part vers les contacts que vous avez choisis, via votre opérateur. Tout le reste de ce que vous saisissez reste sur votre téléphone. Les achats Premium passent par Google Play (voir « Achats » ci-dessous).</p>
-
+<p>GUARDIAN SOS existe sur Android et sur iPhone. Sauf mention contraire, cette politique décrit l'application Android. La section <a href="#ios-fr">iPhone (iOS)</a> indique ce qui diffère sur iPhone.</p>
+</section>
+<section class="card">
 <h2>Ce que l'application garde sur votre téléphone</h2>
 <ul>
   <li>Les numéros de téléphone (et noms facultatifs) des personnes que vous choisissez de prévenir.</li>
@@ -91,11 +126,13 @@ Dernière mise à jour : 07/12/2026</p>
   <li>Votre code PIN d'annulation et, si vous le définissez, un second code PIN, conservés dans le stockage sécurisé d'Android.</li>
 </ul>
 <p>Ces données ne sont jamais envoyées à l'éditeur. Elles sont supprimées quand vous désinstallez l'application ou effacez ses données. Elles ne sont pas incluses dans les sauvegardes d'Android ou de Google.</p>
-
+</section>
+<section class="card">
 <h2>Ce qui se passe pendant une alerte</h2>
 <p>Quand une alerte est déclenchée et que vous avez choisi des destinataires SMS, l'application envoie un SMS contenant votre message et votre position (lien de carte) <strong>uniquement aux contacts que vous avez choisis</strong>, via le service SMS de votre téléphone et votre forfait. Le lien de carte s'ouvre dans l'application de cartes ou le navigateur du destinataire. Vous pouvez utiliser l'alerte par SMS, l'appel d'urgence automatique, ou les deux. Si vous avez activé l'appel d'urgence automatique, l'application appelle le numéro unique que vous avez choisi. Ces SMS et ces appels transitent par votre opérateur comme n'importe quel SMS ou appel. L'éditeur ne les reçoit jamais.</p>
-
-<h2>Autorisations et raisons</h2>
+</section>
+<section class="card">
+<h2>Autorisations et raisons (Android)</h2>
 <ul>
   <li><strong>SMS</strong> – envoyer le message d'alerte et votre position aux contacts que vous avez choisis, si vous choisissez des destinataires SMS. L'application envoie seulement des SMS : elle ne lit pas et ne reçoit pas vos messages.</li>
   <li><strong>Appel téléphonique</strong> – lancer l'appel d'urgence automatique, seulement si vous l'avez activé.</li>
@@ -108,30 +145,52 @@ Dernière mise à jour : 07/12/2026</p>
   <li><strong>Raccourci vers les réglages de batterie</strong> – l'application peut ouvrir les réglages de batterie d'Android pour que vous l'autorisiez à continuer de fonctionner en arrière-plan. Le choix vous appartient.</li>
 </ul>
 <p>L'application ne demande pas l'accès à Internet.</p>
-
+</section>
+<section class="card">
 <h2>Tiers</h2>
 <p>L'application ne contient ni publicité, ni outil de mesure, ni suivi. Le déclenchement vocal utilise un moteur de reconnaissance open source (Vosk) qui fonctionne hors ligne sur l'appareil. Pour obtenir votre position, l'application utilise les services de localisation d'Android, fournis sur la plupart des téléphones par Google Play services sur l'appareil. Leur traitement de la position suit les réglages et les règles de Google ; l'application elle-même n'envoie rien à Google.</p>
-
-<h2>Achats</h2>
+</section>
+<section class="card">
+<h2>Achats (Android)</h2>
 <p>Premium (abonnement mensuel ou annuel, ou achat unique à vie) s'achète via Google Play. Le paiement est traité par Google, selon ses propres conditions et sa propre <a href="https://policies.google.com/privacy?hl=fr">politique de confidentialité</a>.</p>
 <p>L'application ne voit ni votre nom, ni votre moyen de paiement, ni votre adresse. De Google Play, sur votre téléphone, elle reçoit seulement ses propres achats Premium (quelle offre, et si elle est active). Elle garde sur le téléphone uniquement votre statut Premium (actif ou non, et la date de la dernière vérification) et n'envoie rien sur votre achat à personne.</p>
 <p>L'éditeur ne reçoit de l'application aucune donnée personnelle vous concernant. Comme tout développeur sur Google Play, il voit seulement les rapports de commandes et de ventes fournis par Google (par exemple numéro de commande, produit, prix, date et pays) ; jamais vos informations de paiement.</p>
-
+</section>
+<section class="card">
+<h2 id="ios-fr">iPhone (iOS)</h2>
+<p>L'application iPhone suit les mêmes principes : ni compte, ni serveur, ni mesure d'audience, ni publicité, ni suivi, et l'éditeur ne reçoit aucune de vos données. Voici ce qui diffère d'Android.</p>
+<ul>
+  <li><strong>Envoi de l'alerte</strong> – l'iPhone ne permet pas aux applications d'envoyer des SMS toutes seules. GUARDIAN SOS ouvre l'écran Messages d'Apple, déjà rempli avec vos contacts, votre message et votre position. Rien ne part tant que vous ne touchez pas <strong>Envoyer</strong>. Si vous créez dans l'app Raccourcis d'Apple un raccourci qui envoie lui-même le message, celui-ci part quand vous lancez ce raccourci, et l'iPhone peut vous demander de confirmer. Il n'y a pas d'appel d'urgence automatique sur iPhone.</li>
+  <li><strong>Autorisations</strong> – <strong>Position</strong> : ajouter votre position à l'alerte, uniquement pendant l'utilisation de l'app ou d'un raccourci GUARDIAN, jamais en arrière-plan. Votre position vient du service de localisation d'Apple sur l'iPhone ; l'application elle-même n'envoie rien à Apple. <strong>Contacts</strong> : vous laisser choisir les personnes à prévenir ; seuls les numéros que vous choisissez sont conservés, sur votre iPhone. <strong>Notifications</strong> : après une alerte, vous rappeler d'envoyer votre position à jour ; ces rappels sont programmés sur votre iPhone. Sur iPhone, l'application ne demande ni le micro, ni l'appareil photo, ni vos photos.</li>
+  <li><strong>PIN et sauvegardes</strong> – vos codes PIN sont conservés dans le trousseau d'iOS, pour cet appareil seulement. Les données de l'application (contacts, message, réglages) sont exclues des sauvegardes iCloud et sur ordinateur (Finder ou iTunes). Après la restauration d'une sauvegarde ou sur un nouvel iPhone, GUARDIAN SOS repart de zéro et doit être reconfiguré.</li>
+  <li><strong>Siri et Raccourcis</strong> – quand vous lancez GUARDIAN SOS avec Siri, le bouton Action, le toucher au dos ou un raccourci, votre demande est traitée par iOS, selon la propre politique de confidentialité d'Apple. L'application reçoit seulement la demande de lancer l'alerte. Elle ne reçoit jamais d'enregistrement de votre voix.</li>
+  <li><strong>Achats</strong> – sur iPhone, Premium (abonnement mensuel ou annuel, ou achat unique à vie) s'achète via l'App Store. Le paiement est traité par Apple, selon ses propres conditions et sa propre <a href="https://www.apple.com/fr/legal/privacy/">politique de confidentialité</a>. L'application ne voit ni votre nom, ni votre moyen de paiement, ni votre adresse : de l'App Store, elle reçoit seulement ses propres achats Premium, et garde sur l'iPhone uniquement votre statut Premium. Comme tout développeur sur l'App Store, l'éditeur voit seulement les rapports de ventes fournis par Apple (par exemple produit, prix, date et pays) ; jamais vos informations de paiement. Premium n'est peut-être pas encore disponible dans toutes les versions ni dans tous les pays.</li>
+</ul>
+</section>
+<section class="card">
 <h2>Vos choix et vos droits</h2>
 <p>L'éditeur ne détient aucune de vos données : il n'y a donc rien à consulter, rectifier ou supprimer de notre côté. Vous contrôlez tout dans l'application : vous pouvez modifier ou supprimer vos contacts, votre message et vos réglages à tout moment, et effacer toutes les données en désinstallant l'application ou en effaçant ses données. Pour toute question, écrivez-nous à l'adresse ci-dessous.</p>
-
+</section>
+<section class="card">
 <h2>Enfants</h2>
 <p>L'application s'adresse aux adultes (18 ans et plus) et ne vise pas les enfants. Elle ne collecte sciemment aucune donnée.</p>
-
+</section>
+<section class="card notice">
 <h2>Avertissement important</h2>
 <p>GUARDIAN SOS est une aide, pas un remplaçant des services de secours. L'envoi des SMS, des appels et de la position dépend de votre téléphone, du réseau, du crédit de la SIM, de la batterie et du signal GPS.</p>
-
+</section>
+<section class="card">
 <h2>Modifications</h2>
 <p>Si cette politique change, la nouvelle version sera publiée à cette adresse avec une date mise à jour.</p>
-
+</section>
+<section class="card">
 <h2>Contact</h2>
 <p>BerboLabs – <a href="mailto:guardian.sos.support@gmail.com">guardian.sos.support@gmail.com</a><br>
 Cette boîte n'est pas surveillée en temps réel. En cas d'urgence, contactez les services d'urgence de votre pays.</p>
 </section>
+</div>
+</main>
+
+<footer><div class="wrap"><a href="../">BerboLabs</a> · <a href="mailto:guardian.sos.support@gmail.com">guardian.sos.support@gmail.com</a></div></footer>
 </body>
 </html>

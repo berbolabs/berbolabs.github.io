@@ -5,28 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="How to use GUARDIAN SOS, a personal-safety app for Android that sends an emergency SMS with your position.">
 <title>GUARDIAN SOS – How to use</title>
-<style>
-  body { font-family: system-ui, sans-serif; line-height: 1.6; max-width: 760px; margin: 0 auto; padding: 24px 16px; color: #1b1b1f; background: #fff; }
-  h1 { font-size: 1.6rem; } h2 { font-size: 1.2rem; margin-top: 2rem; } h3 { font-size: 1.05rem; margin-top: 1.5rem; }
-  nav { display: flex; flex-wrap: wrap; gap: 16px; padding-bottom: 12px; margin-bottom: 8px; border-bottom: 1px solid #ccc; }
-  nav a { text-decoration: none; font-weight: 600; }
-  hr { margin: 2rem 0; border: 0; border-top: 1px solid #ccc; }
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
-  th, td { border: 1px solid #ccc; padding: 8px 10px; text-align: left; vertical-align: top; }
-  th { background: #f2f2f5; }
-  .updated { color: #666; font-size: 0.9rem; }
-  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #ccc; font-size: 0.9rem; color: #555; }
-  @media (prefers-color-scheme: dark) {
-    body { background: #121214; color: #ececf1; } a { color: #8ab4ff; }
-    hr, nav, footer { border-color: #444; } th { background: #1d1d22; } th, td { border-color: #444; }
-    .updated, footer { color: #a0a0aa; }
-  }
-</style>
+<meta name="theme-color" content="#0f1328" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../assets/icons/guardian-sos.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav><a href="index.html">Home</a><a href="how-to-use.html">How to use</a><a href="privacy-policy.html">Privacy Policy</a></nav>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="../assets/icons/guardian-sos.png" alt="" width="44" height="44">GUARDIAN SOS</a>
+    <nav class="site-nav" aria-label="GUARDIAN SOS">
+      <a href="index.html">Home</a>
+      <a href="how-to-use.html" aria-current="page">How to use</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a class="back" href="../">← BerboLabs</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
 <h1>GUARDIAN SOS: How to use</h1>
 <p class="updated">Last updated: 2026-12-07</p>
+<section class="card">
 <h2>Overview</h2>
 <p>GUARDIAN SOS is a personal-safety app for Android. In one discreet gesture, it sends an emergency SMS with your position to the people you chose. This works even when the screen is off, the phone is locked or the app is closed. It can also place an automatic emergency call. You choose whether to use the SMS alert, the call, or both.</p>
 <p>The app is called <strong>GUARDIAN SOS</strong>. This is the name shown under its icon, at the top of its notifications and in Android's app and battery settings.</p>
@@ -37,10 +36,35 @@
 <li>No internet access requested</li>
 <li>Your data stays on your phone. Only the alert you trigger is sent, to the contacts you chose.</li>
 </ul>
+<p>GUARDIAN SOS exists for <strong>Android</strong> and <strong>iPhone</strong>. Most of this guide describes the Android app. The iPhone app works differently: see <a href="#iphone">On iPhone</a>.</p>
 <p>GUARDIAN SOS is free to use, with an optional <strong>Premium</strong> upgrade that unlocks extra features. See "Free and Premium" below.</p>
 <p><strong>Important:</strong> GUARDIAN SOS is an aid. It does <strong>not</strong> replace the emergency services. It depends on your phone, the mobile network, your SIM credit, your battery and your GPS signal.</p>
-<hr />
-<h2>Free and Premium</h2>
+</section>
+<section class="card" id="iphone">
+<h2>On iPhone</h2>
+<p>iPhone does not let apps send SMS by themselves. On iPhone, GUARDIAN SOS prepares the alert and <strong>you send it</strong>.</p>
+<h3>Send an alert with the SOS button</h3>
+<ol>
+<li>Open GUARDIAN SOS and <strong>hold the big SOS button for 2 seconds</strong>.</li>
+<li>The Messages screen opens with your contacts, your message and a link to your position. Tap <strong>Send</strong>. Nothing is sent until you do.</li>
+</ol>
+<h3>Without opening the app: Siri, Action button, Back Tap</h3>
+<ul>
+<li><strong>Siri:</strong> say "GUARDIAN SOS". Nothing to set up. The app opens with your alert ready: tap Send.</li>
+<li><strong>Create the shortcut once:</strong> open the Shortcuts app, tap <strong>+</strong>, tap <strong>Add Action</strong>, search for GUARDIAN and choose <strong>GUARDIAN SOS</strong>. Name the shortcut "GUARDIAN SOS".</li>
+<li><strong>Action button</strong> (iPhone 15 Pro and later): Settings &gt; Action Button &gt; Shortcut, then choose your GUARDIAN SOS shortcut.</li>
+<li><strong>Back Tap:</strong> Settings &gt; Accessibility &gt; Touch &gt; Back Tap &gt; Double Tap (or Triple Tap), then choose your GUARDIAN SOS shortcut.</li>
+</ul>
+<p>The same steps are in the app, under <strong>Shortcut &amp; Action button</strong>. When the phone is locked, iPhone may ask for Face ID or your passcode first. The shortcut is free.</p>
+<h3>Position reminder</h3>
+<p>After the alert, a notification reminds you to send your updated position: every <strong>10 minutes</strong> in the free version, or at the interval you choose with Premium (1 minute minimum). Tap the notification, or <strong>Send my position</strong>, to open the Messages screen with your new position. Allow notifications for GUARDIAN SOS, otherwise no reminder is shown.</p>
+<h3>Cancel with your PIN</h3>
+<p>Open GUARDIAN SOS, tap <strong>UNLOCK TO CANCEL</strong> and enter your <strong>4-digit cancellation PIN</strong>. This stops the reminders. You can also set an optional second PIN; its details are shown only inside the app. Your PINs are kept in the iPhone keychain, on this device only: after restoring a backup or moving to a new iPhone, set up the app again.</p>
+<h3>Free and Premium on iPhone</h3>
+<p><strong>Free:</strong> SOS button, Siri shortcut and Action button, SMS with position to 1 contact, position reminder every 10 minutes, cancellation PIN and second PIN, test mode, all languages. <strong>Premium</strong> (through the App Store) adds unlimited contacts and the choice of the reminder interval. Premium may not be available yet in every version or country.</p>
+</section>
+<section class="card">
+<h2>Free and Premium (Android)</h2>
 <h3>Free, forever</h3>
 <p>These features are free, with no time limit:</p>
 <ul>
@@ -62,7 +86,8 @@
 </ul>
 <p>Premium is available as a <strong>monthly subscription</strong>, a <strong>yearly subscription</strong>, or a <strong>one-time lifetime purchase</strong> (no subscription). Only the <strong>yearly subscription</strong> includes a <strong>7-day free trial</strong>, for new subscribers. The monthly subscription and the lifetime purchase have no free trial. Prices are shown in the app with their period (per year, per month, or one-time payment), in your currency, as provided by Google Play. Subscriptions renew automatically, and you can cancel at any time in the Google Play Store. After reinstalling the app, use <strong>Restore my purchases</strong> on the Premium screen to get your purchase back.</p>
 <p><strong>An alert in progress is never interrupted or changed by a change in your Premium status.</strong> If Premium ends, your settings are kept: only your first contact receives alerts, the Premium features are turned off, and the resend interval goes back to 10 minutes until you take Premium again.</p>
-<hr />
+</section>
+<section class="card">
 <h2>Getting started</h2>
 <h3>First launch</h3>
 <ol>
@@ -82,12 +107,13 @@
 <h3>Protection banner colors</h3>
 <p>The protection banner on the home screen, the protection list and the status banner at the bottom of the settings use three colors:</p>
 <ul>
-<li><strong>Green</strong>: OK: this item is set up.</li>
-<li><strong>Orange</strong>: Recommended: something is missing, but the alert is still sent. For example: location access, location turned on, background location, notifications, battery settings, autostart.</li>
-<li><strong>Red</strong>: Essential: something is missing, and nothing would be sent, or the trigger you chose would not work. For example: no recipient, SMS or call permission missing, volume trigger not armed, microphone or voice detection not working (when the voice trigger is on).</li>
+<li><span class="dot ok" aria-hidden="true"></span><strong>Green</strong>: OK: this item is set up.</li>
+<li><span class="dot warn" aria-hidden="true"></span><strong>Orange</strong>: Recommended: something is missing, but the alert is still sent. For example: location access, location turned on, background location, notifications, battery settings, autostart.</li>
+<li><span class="dot sos" aria-hidden="true"></span><strong>Red</strong>: Essential: something is missing, and nothing would be sent, or the trigger you chose would not work. For example: no recipient, SMS or call permission missing, volume trigger not armed, microphone or voice detection not working (when the voice trigger is on).</li>
 </ul>
 <p>The home-screen banner takes the color of the most serious missing item. In the settings, the status banner is red when an error blocks the alert, orange when the cancellation PIN is not set yet, and green when everything is ready.</p>
-<hr />
+</section>
+<section class="card">
 <h2>How to trigger an alert</h2>
 <p>You can use one, two or all three methods.</p>
 <h3>1. Volume buttons</h3>
@@ -108,7 +134,8 @@
 <h3>Optional delay before the alert (Premium)</h3>
 <p>With Premium, you can set a delay of <strong>0 to 120 seconds</strong> (default: 0). It applies to the volume and voice triggers only.</p>
 <p>During the delay, a countdown notification appears with a <strong>Cancel</strong> button. The phone vibrates and the screen turns on. The SOS button ignores this delay.</p>
-<hr />
+</section>
+<section class="card">
 <h2>What happens during an alert</h2>
 <p>What happens depends on what you set up in <strong>Who to notify</strong>: SMS recipients, the automatic call, or both.</p>
 <ol>
@@ -119,11 +146,13 @@
 <li><strong>An automatic emergency call</strong> (Premium), if you turned it on, is placed to ONE number of your choice. When you also chose SMS recipients, it is placed after the SMS has been confirmed, and the alert SMS can still be sent while the call is in progress. If you did not choose any SMS recipient, only the call is placed.</li>
 <li><strong>On a dual-SIM phone</strong>, you choose which SIM sends the SMS and which one places the call. With Premium, you can also allow the app to switch to the other SIM if the chosen one has no network.</li>
 </ol>
-<hr />
+</section>
+<section class="card">
 <h2>Cancelling</h2>
 <p>To cancel an alert, enter your <strong>4-digit cancellation PIN</strong>. This stops the alert and the background service.</p>
 <p>You can also set an optional second PIN. Its details are shown only inside the app, in the settings.</p>
-<hr />
+</section>
+<section class="card">
 <h2>Settings explained card by card</h2>
 <h3>1. Who to notify</h3>
 <p>Set up at least one of the two: SMS recipients or the automatic emergency call.</p>
@@ -164,11 +193,12 @@
 <li>The big <strong>SOS button</strong></li>
 <li>The <strong>TEST SOS</strong> button (a simulation that sends nothing)</li>
 <li>Summary tiles (the number of people to alert, the trigger and more)</li>
-<li>The <strong>protection banner</strong>, which lists anything missing and offers a <strong>Fix</strong> button (green = OK, orange = recommended, red = essential)</li>
+<li>The <strong>protection banner</strong>, which lists anything missing and offers a <strong>Fix</strong> button (<span class="dot ok" aria-hidden="true"></span>green = OK, <span class="dot warn" aria-hidden="true"></span>orange = recommended, <span class="dot sos" aria-hidden="true"></span>red = essential)</li>
 <li>A <strong>light / dark theme</strong> toggle</li>
 <li>Access to the settings (locked by your PIN)</li>
 </ul>
-<hr />
+</section>
+<section class="card">
 <h2>Testing safely</h2>
 <p>Always practise with the test tools, never with a real alert.</p>
 <ol>
@@ -179,9 +209,10 @@
 </ul>
 </li>
 </ol>
-<hr />
+</section>
+<section class="card">
 <h2>Permissions explained</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Permission</th>
@@ -218,9 +249,10 @@
 <td>To show that protection is running, and to cancel.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The app also uses a background service, start at boot, a shortcut to the battery settings and vibration, so protection keeps running.</p>
-<hr />
+</section>
+<section class="card">
 <h2>Tips for best reliability</h2>
 <ul>
 <li>Set up at least one way to alert someone (SMS recipients or the automatic call) and set a cancellation PIN before you rely on the app.</li>
@@ -229,7 +261,8 @@
 <li><strong>After a restart</strong>, the volume trigger starts again by itself. If you use the voice trigger, tap the notification that appears so that listening resumes (an Android 14 and later restriction).</li>
 <li>Keep a SIM card with SMS enabled and enough credit in the phone.</li>
 </ul>
-<hr />
+</section>
+<section class="card notice">
 <h2>Limits and safety notice</h2>
 <ul>
 <li>GUARDIAN SOS is <strong>not a replacement for calling your local emergency number</strong>.</li>
@@ -241,7 +274,8 @@
 <li>The map link in the SMS opens in the recipient's own map application or browser.</li>
 <li>The app depends on your phone, the mobile network, your SIM credit, your battery and your GPS signal.</li>
 </ul>
-<hr />
+</section>
+<section class="card">
 <h2>Frequently asked questions</h2>
 <p><strong>Is the app free?</strong>
 Yes. The free version sends an alert with your position to one contact. Premium adds more contacts, the automatic call, the voice trigger and more (see "Free and Premium").</p>
@@ -255,14 +289,19 @@ The app does not request internet access. SMS and calls use your mobile network,
 Only the contacts you chose, in the SMS you trigger. The publisher never receives it.</p>
 <p><strong>How do I delete my data?</strong>
 Edit or delete your contacts, message and settings in the app, or uninstall the app or clear its data.</p>
-<hr />
+</section>
+<section class="card">
 <h2>Privacy in one paragraph</h2>
 <p>GUARDIAN SOS has no account, no server and no ads. The publisher does not collect your personal data and never receives it. If you choose SMS recipients, the only information that leaves your phone is the emergency SMS (your message and your position) that you trigger yourself: it goes to the contacts you chose, through your mobile network. The voice trigger works on your phone without internet, and nothing is recorded or sent. Purchases are handled by Google Play. Everything else stays on your phone, and uninstalling the app removes it. See the full Privacy Policy for details.</p>
-<hr />
+</section>
+<section class="card">
 <h2>Contact</h2>
 <p>Publisher: <strong>BerboLabs</strong>
 E-mail: <strong>guardian.sos.support@gmail.com</strong></p>
 <p>This mailbox is not monitored in real time. In an emergency, contact your local emergency services immediately.</p>
-<footer>BerboLabs · <a href="mailto:guardian.sos.support@gmail.com">guardian.sos.support@gmail.com</a> · <a href="privacy-policy.html">Privacy Policy</a></footer>
+</section>
+</main>
+
+<footer><div class="wrap"><a href="../">BerboLabs</a> · <a href="mailto:guardian.sos.support@gmail.com">guardian.sos.support@gmail.com</a> · <a href="privacy-policy.html">Privacy Policy</a></div></footer>
 </body>
 </html>
